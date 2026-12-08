@@ -1,4 +1,4 @@
-"""Command-line interface for agudeza-bisociation-engine (9 subcommands)."""
+"""Command-line interface for agudeza (9 subcommands)."""
 from __future__ import annotations
 
 import argparse
@@ -32,7 +32,7 @@ def _emit(data: Any, *, as_json: bool = True) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="agudeza-bisociation-engine",
+        prog="agudeza",
         description="Koestler/Gracian cross-domain bisociation matcher, Gracian Razor, and IF-THEN axiom distiller.",
     )
     sub = parser.add_subparsers(dest="command", required=True)

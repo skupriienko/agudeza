@@ -1,4 +1,4 @@
-"""agudeza-bisociation-engine: Zero-dependency bisociation, Gracian Razor, and axiom engine."""
+"""agudeza: Zero-dependency bisociation, Gracian Razor, and axiom engine."""
 from __future__ import annotations
 
 from .engine import (
@@ -12,7 +12,7 @@ from .engine import (
 )
 from .rust_core import benchmark_backends, using_rust_backend
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 __all__ = [
     "__version__",

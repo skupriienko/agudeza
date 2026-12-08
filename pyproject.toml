@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "agudeza-bisociation-engine"
-version = "1.0.0"
-description = "Zero-dependency Koestler/Gracian cross-domain bisociation matcher, Gracian Razor information-density prose compressor, and IF->THEN axiom distiller with Pure Safe Rust core, CLI, and MCP server."
+name = "agudeza"
+version = "1.0.1"
+description = "Cut bloated technical prose and single-domain tunnel vision: zero-dependency Koestler bisociation matcher, Gracian Razor density compressor, and IF->THEN axiom distiller with a Pure Safe Rust core, CLI, and MCP server."
 readme = "README.md"
 authors = [
     { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -40,14 +40,14 @@ dev = [
 ]
 
 [project.scripts]
-agudeza-bisociation-engine = "agudeza_bisociation_engine.cli:main"
-agudeza-bisociation-engine-mcp = "agudeza_bisociation_engine.mcp_server:main"
+agudeza = "agudeza.cli:main"
+agudeza-mcp = "agudeza.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-agudeza_bisociation_engine = ["py.typed"]
+agudeza = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -67,6 +67,6 @@ ignore_missing_imports = true
 
 [project.urls]
 Homepage = "https://skupriienko.github.io/"
-Repository = "https://github.com/skupriienko/agudeza-bisociation-engine"
+Repository = "https://github.com/skupriienko/agudeza"
 Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
-Issues = "https://github.com/skupriienko/agudeza-bisociation-engine/issues"
+Issues = "https://github.com/skupriienko/agudeza/issues"

@@ -1,4 +1,4 @@
-"""Public high-level API for agudeza-bisociation-engine."""
+"""Public high-level API for agudeza."""
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence

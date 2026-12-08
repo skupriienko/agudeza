@@ -1,4 +1,4 @@
-"""Pure-Python fallback parity engine for agudeza-bisociation-engine."""
+"""Pure-Python fallback parity engine for agudeza."""
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence

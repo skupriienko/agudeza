@@ -1,7 +1,7 @@
-"""Deterministic mutation tests for agudeza-bisociation-engine."""
+"""Deterministic mutation tests for agudeza."""
 from __future__ import annotations
 
-from agudeza_bisociation_engine import (
+from agudeza import (
     apply_gracian_razor,
     collide_bisociation_frames,
     extract_axioms_and_parables,

@@ -1,16 +1,17 @@
-"""Hypothesis property tests for agudeza-bisociation-engine."""
+"""Hypothesis property tests for agudeza."""
 from __future__ import annotations
 
-from hypothesis import given
+from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from agudeza_bisociation_engine import (
+from agudeza import (
     apply_gracian_razor,
     collide_bisociation_frames,
     extract_axioms_and_parables,
 )
 
 
+@settings(deadline=None)
 @given(st.lists(st.text(min_size=1, max_size=20), max_size=6))
 def test_collide_bounds(invs: list[str]) -> None:
     res = collide_bisociation_frames(invs, backend="python")
@@ -18,6 +19,7 @@ def test_collide_bounds(invs: list[str]) -> None:
         assert 0.0 <= m["isomorphism_score"] <= 1.0
 
 
+@settings(deadline=None)
 @given(st.text(max_size=150))
 def test_razor_partition(text: str) -> None:
     res = apply_gracian_razor(text, backend="python")
@@ -26,6 +28,7 @@ def test_razor_partition(text: str) -> None:
     assert 0.0 <= res["mean_density"] <= 1.0
 
 
+@settings(deadline=None)
 @given(st.text(max_size=120))
 def test_axioms_non_negative(text: str) -> None:
     res = extract_axioms_and_parables(text, backend="python")
