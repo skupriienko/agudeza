@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=75.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "agudeza"
-version = "1.0.1"
+version = "1.0.2"
 description = "Cut bloated technical prose and single-domain tunnel vision: zero-dependency Koestler bisociation matcher, Gracian Razor density compressor, and IF->THEN axiom distiller with a Pure Safe Rust core, CLI, and MCP server."
 readme = "README.md"
 authors = [
@@ -35,8 +35,8 @@ test = [
 dev = [
     "pytest>=8.0.0",
     "hypothesis>=6.100.0",
-    "ruff>=0.4.0",
-    "mypy>=1.9.0",
+    "ruff>=0.11.0",
+    "mypy>=1.14.0",
 ]
 
 [project.scripts]
