@@ -1,4 +1,5 @@
 """Pure-Python fallback parity engine for agudeza."""
+
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
@@ -119,12 +120,14 @@ def collide_bisociation_frames(
             catalog.append((domain, name, invs, mechanism))
     if not catalog:
         for b in BUILTIN_CATALOG:
-            catalog.append((
-                str(b["domain"]),
-                str(b["name"]),
-                set(b["invariants"]),
-                str(b["mechanism"]),
-            ))
+            catalog.append(
+                (
+                    str(b["domain"]),
+                    str(b["name"]),
+                    set(b["invariants"]),
+                    str(b["mechanism"]),
+                )
+            )
 
     scored: list[tuple[float, str, str, list[str], str]] = []
     for dom, name, invs, mech in catalog:
@@ -235,12 +238,14 @@ def extract_axioms_and_parables(text: str) -> dict[str, Any]:
 
         if cond_opt is not None:
             cond, cons = cond_opt
-            axioms.append({
-                "condition": cond,
-                "consequence": cons,
-                "axiom": f"IF {cond} THEN {cons}",
-                "source_line": trimmed,
-            })
+            axioms.append(
+                {
+                    "condition": cond,
+                    "consequence": cons,
+                    "axiom": f"IF {cond} THEN {cons}",
+                    "source_line": trimmed,
+                }
+            )
 
     return {
         "axiom_count": len(axioms),

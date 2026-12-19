@@ -1,4 +1,5 @@
 """Unit and Rust/Python parity tests for agudeza."""
+
 from __future__ import annotations
 
 import pytest

@@ -1,4 +1,5 @@
 """Quickstart example for agudeza: bisociation, Gracian Razor, and axiom distillation."""
+
 from __future__ import annotations
 
 from agudeza import (
@@ -22,8 +23,7 @@ def main() -> None:
     print(f"Bisociation matches: {collision['match_count']}")
     for match in collision["matches"][:2]:
         print(
-            f"  - [{match['domain']}] {match['mechanism']} "
-            f"(score={match['isomorphism_score']:.2f})"
+            f"  - [{match['domain']}] {match['mechanism']} (score={match['isomorphism_score']:.2f})"
         )
 
     # 2. Gracian Razor information-density compression

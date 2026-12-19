@@ -1,4 +1,5 @@
 """agudeza: Zero-dependency bisociation, Gracian Razor, and axiom engine."""
+
 from __future__ import annotations
 
 from .engine import (

@@ -1,4 +1,5 @@
 """Rust-first dispatch layer with exact pure-Python fallback parity."""
+
 from __future__ import annotations
 
 import time
@@ -45,9 +46,7 @@ def collide_bisociation_frames_raw(
         backend,
     )
     return (
-        res
-        if res is not None
-        else fallback.collide_bisociation_frames(norm_invs, norm_cat or None)
+        res if res is not None else fallback.collide_bisociation_frames(norm_invs, norm_cat or None)
     )
 
 

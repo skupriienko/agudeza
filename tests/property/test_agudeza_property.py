@@ -1,4 +1,5 @@
 """Hypothesis property tests for agudeza."""
+
 from __future__ import annotations
 
 from hypothesis import given, settings
@@ -23,7 +24,10 @@ def test_collide_bounds(invs: list[str]) -> None:
 @given(st.text(max_size=150))
 def test_razor_partition(text: str) -> None:
     res = apply_gracian_razor(text, backend="python")
-    assert res["kept_sentence_count"] + res["stripped_sentence_count"] == res["original_sentence_count"]
+    assert (
+        res["kept_sentence_count"] + res["stripped_sentence_count"]
+        == res["original_sentence_count"]
+    )
     assert 0.0 <= res["compression_ratio"] <= 1.0
     assert 0.0 <= res["mean_density"] <= 1.0
 

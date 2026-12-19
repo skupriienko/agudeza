@@ -1,4 +1,5 @@
 """Command-line interface for agudeza (9 subcommands)."""
+
 from __future__ import annotations
 
 import argparse
@@ -37,7 +38,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_col = sub.add_parser("collide", help="Match engineering invariants against cross-domain mechanisms")
+    p_col = sub.add_parser(
+        "collide", help="Match engineering invariants against cross-domain mechanisms"
+    )
     p_col.add_argument("input_json", type=Path)
     p_col.add_argument("--json", action="store_true")
 
@@ -62,7 +65,9 @@ def main(argv: list[str] | None = None) -> int:
     p_scan.add_argument("--min-density", type=float, default=0.65)
     p_scan.add_argument("--json", action="store_true")
 
-    p_bis = sub.add_parser("bisociate", help="Run bisociation matching and problem prose compression")
+    p_bis = sub.add_parser(
+        "bisociate", help="Run bisociation matching and problem prose compression"
+    )
     p_bis.add_argument("input_json", type=Path)
     p_bis.add_argument("--json", action="store_true")
 

@@ -1,4 +1,5 @@
 """Deterministic mutation tests for agudeza."""
+
 from __future__ import annotations
 
 from agudeza import (
@@ -17,7 +18,9 @@ def test_mutation_shared_invariants_create_matches() -> None:
 
 def test_mutation_cliche_filler_gets_stripped() -> None:
     dense = apply_gracian_razor("Rust enforces memory safety without garbage collection.")
-    filler = apply_gracian_razor("At the end of the day, it is important to note that things happen.")
+    filler = apply_gracian_razor(
+        "At the end of the day, it is important to note that things happen."
+    )
     assert dense["kept_sentence_count"] == 1
     assert filler["stripped_sentence_count"] == 1
 

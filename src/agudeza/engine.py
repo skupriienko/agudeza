@@ -1,4 +1,5 @@
 """Public high-level API for agudeza."""
+
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
@@ -49,7 +50,9 @@ def distill_text(text: str, *, min_density: float = 0.65, backend: str = "auto")
     }
 
 
-def scan_notes(notes_dir: Path, *, min_density: float = 0.65, backend: str = "auto") -> dict[str, Any]:
+def scan_notes(
+    notes_dir: Path, *, min_density: float = 0.65, backend: str = "auto"
+) -> dict[str, Any]:
     """Scan a directory of Markdown notes for density and axioms."""
     if not notes_dir.exists():
         raise FileNotFoundError(f"Notes directory does not exist: {notes_dir}")
