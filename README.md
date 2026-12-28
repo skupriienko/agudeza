@@ -11,8 +11,7 @@
 
 > Cut bloated technical prose and single-domain tunnel vision: zero-dependency Koestler bisociation matcher, Gracian Razor density compressor, and `IF -> THEN` axiom distiller with a Pure Safe Rust core.
 
-## Why It Exists
-
+## The Problem
 Technical prose and architecture notes rot from two opposite failures: bloated filler that buries the signal, and domain tunnel vision that recycles stale solutions. `agudeza` pairs Arthur Koestler's bisociation matrix with Baltasar Gracian's aphoristic compression to surface cross-domain structural isomorphisms and distill dense, testable `IF -> THEN` axioms—deterministically and with zero runtime dependencies.
 
 ## Installation
@@ -24,7 +23,12 @@ pip install "git+https://github.com/skupriienko/agudeza.git"
 cargo build --release --manifest-path rust/Cargo.toml
 ```
 
-## CLI Quickstart
+## Quickstart
+
+See below for `agudeza` details and runnable verification examples.
+
+
+### CLI Quickstart
 
 ```bash
 agudeza razor --text "Bounded queues prevent tail-latency spikes under burst traffic."
@@ -66,7 +70,15 @@ Add `agudeza-mcp` (`protocolVersion: 2026-07-28`) to any stdio-compatible MCP cl
 
 ## Technical Architecture & Specialist Reference
 
-See [`docs/spec.md`](docs/spec.md) for full invariants, schemas, and interface contracts.
+See [`docs/spec.md`](docs/spec.md), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), and [`docs/COMPETITIVE_RESEARCH.md`](docs/COMPETITIVE_RESEARCH.md) for full invariants, schemas, and interface contracts.
+
+## Competitive Comparison Matrix
+
+| Capability | `agudeza` | LLM Paraphrasing | Vector Search |
+| :--- | :---: | :---: | :---: |
+| Deterministic Gracian Razor density compression | Yes | Non-deterministic | No |
+| Koestler bisociation invariant matching | Yes | No | Approximate |
+| Safe Rust worker + 8 MCP tools | Yes | No | No |
 
 - **`src/agudeza/engine.py`**: Public API (`collide_bisociation_frames`, `apply_gracian_razor`, `extract_axioms_and_parables`, `distill_text`, `scan_notes`, `bisociate`, `get_catalog`).
 - **`src/agudeza/rust_core/` & `rust/`**: `#![forbid(unsafe_code)]` Pure Safe Rust NDJSON worker (`agudeza-worker`) with exact pure-Python fallback parity.
