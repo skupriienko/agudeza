@@ -74,11 +74,15 @@ See [`docs/spec.md`](docs/spec.md), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.m
 
 ## Competitive Comparison Matrix
 
-| Capability | `agudeza` | LLM Paraphrasing | Vector Search |
-| :--- | :---: | :---: | :---: |
-| Deterministic Gracian Razor density compression | Yes | Non-deterministic | No |
-| Koestler bisociation invariant matching | Yes | No | Approximate |
-| Safe Rust worker + 8 MCP tools | Yes | No | No |
+| Capability | `agudeza` | `vale-cli/vale` | `amperser/proselint` | `stokaro/unswell` | `LLMLingua-2` |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Deterministic Gracian Razor compression | Yes (`apply_gracian_razor`) | Style lint only | Style lint only | AI-fluff lint only | Token-drop ML model |
+| Koestler bisociation invariant matching | Yes (`collide_bisociation_frames`) | None | None | None | None |
+| `IF -> THEN` axiom distillation | Yes (`distill_text`) | None | None | None | None |
+| Runtime dependencies | Zero (`stdlib` + Safe Rust) | Go binary + YAML | Python | Go / WASM | PyTorch / Transformers |
+| Safe Rust worker + 8 MCP tools | Yes (`agudeza-worker`, `agudeza-mcp`) | None | None | WASM | None |
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md) for primary sources.
 
 - **`src/agudeza/engine.py`**: Public API (`collide_bisociation_frames`, `apply_gracian_razor`, `extract_axioms_and_parables`, `distill_text`, `scan_notes`, `bisociate`, `get_catalog`).
 - **`src/agudeza/rust_core/` & `rust/`**: `#![forbid(unsafe_code)]` Pure Safe Rust NDJSON worker (`agudeza-worker`) with exact pure-Python fallback parity.

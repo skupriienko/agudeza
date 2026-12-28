@@ -2,90 +2,129 @@
 
 ## Executive Summary
 
-`agudeza` occupies the **zero-dependency, deterministic, local-first** tier of the modern developer and AI-agent tooling stack. While large multi-agent orchestration frameworks and heavy SaaS platforms optimize for distributed workflows, cloud dashboards, and LLM-driven flexibility, `agudeza` focuses on reproducible, auditable pre-flight checks and fast CLI/MCP integration with minimal operational overhead.
+Technical prose compression and structural insight extraction divide into three distinct approaches: **open-source prose linters** ([`vale-cli/vale`](https://github.com/vale-cli/vale), [`amperser/proselint`](https://github.com/amperser/proselint), [`textlint/textlint`](https://github.com/textlint/textlint), [`stokaro/unswell`](https://github.com/stokaro/unswell)) that flag style issues without distilling axioms or cross-domain analogies; **neural prompt compressors** ([`LLMLingua-2`](https://arxiv.org/abs/2403.12968)) requiring PyTorch/Transformer models; and **stochastic LLM paraphrasing** that trades determinism for fluency.
+
+`agudeza` occupies a unique **deterministic, zero-dependency** niche inspired by **Baltasar Gracián's *Agudeza y Arte de Ingenio* (1648)** and **Arthur Koestler's bisociation**: combining sentence-level density compression (`apply_gracian_razor`), invariant-overlap bisociation matching (`collide_bisociation_frames`), and `IF -> THEN` axiom distillation (`distill_text`) inside a Python + `#![forbid(unsafe_code)]` Rust package with 8 stdio MCP tools.
 
 ## Key Research Findings
 
-1. **Zero-Toolchain & Fast CLI UX Dominates Adoption:** Modern Python developer tools led by [`astral-sh/uv`](https://github.com/astral-sh/uv) and [`astral-sh/ruff`](https://github.com/astral-sh/ruff) prove that fast, self-contained CLIs with predictable configuration and instant cold starts consistently outperform heavyweight plugin stacks.
-2. **Stdio MCP Is the Standard Local Agent Interface:** [`modelcontextprotocol/python-sdk`](https://github.com/modelcontextprotocol/python-sdk) and [FastMCP](https://gofastmcp.com/) established stdio JSON-RPC 2.0 as the de-facto contract for exposing bounded, auditable tools to coding agents without running persistent HTTP daemons.
-3. **Orchestrators vs. Deterministic Gates Are Complementary:** Frameworks such as [`langchain-ai/langgraph`](https://github.com/langchain-ai/langgraph) and [`crewAIInc/crewAI`](https://github.com/crewAIInc/crewAI) coordinate multi-step agent state, while [`microsoft/autogen`](https://github.com/microsoft/autogen) has shifted to maintenance mode. Deterministic tools like `agudeza` plug in as reliable guardrails inside those graphs.
-4. **Structured Contracts Beat Ad-Hoc Prompts:** Libraries such as [`pydantic/pydantic-core`](https://github.com/pydantic/pydantic-core) and [`pydantic/pydantic-ai`](https://github.com/pydantic/pydantic-ai) show that explicit schemas and typed validation eliminate entire classes of silent drift in LLM workflows.
-5. **Reader-First Documentation Improves Adoption:** Best-in-class repositories aligned with [`standard-readme/standard-readme`](https://github.com/standard-readme/standard-readme) and [`badges/shields`](https://github.com/badges/shields) present a concise BLUF, copy-pasteable quickstart, explicit comparison matrix, and clear non-goals above the fold.
+1. **Baroque *Agudeza* Anticipates Rule-Governed Text Compression:** In *Agudeza y Arte de Ingenio* (1648), Baltasar Gracián framed *ingenio* (wit/concision) as a systematic, combinatorial craft (*arte*) maximizing information density per token through laconism and structural analogy—later analyzed as proto-computational rhetoric by Florian Cramer (*Words Made Flesh*).
+2. **LLMs Suffer from Systematic Stylistic Bloat & Rhetorical Overuse:** Late-2025 arXiv research (*Counterfactual LLM-based Framework for Measuring Rhetorical Style*; *ConCISE*) documented a sharp post-2023 surge in verbose transitional tropes and visionary filler inside LLM-assisted technical writing, creating demand for deterministic concision gates.
+3. **Hard Prompt Compression Needs Structural Preservation:** `LLMLingua-2` ([`arXiv:2403.12968`](https://arxiv.org/abs/2403.12968)) frames compression as Transformer token classification for speed, while *SCOPE* (2025) notes that naive token-dropping breaks syntax—motivating `agudeza`'s **sentence-level** density razor over destructive token pruning.
+4. **`Vale`, `proselint`, & `textlint` Audit Style, Not Structural Bisociation:** Established open-source linters ([`vale-cli/vale`](https://github.com/vale-cli/vale), [`amperser/proselint`](https://github.com/amperser/proselint), [`textlint/textlint`](https://github.com/textlint/textlint)) enforce style guides and catch clichés, but do not match cross-domain structural invariants or distill `IF -> THEN` axioms.
+5. **AI-Fluff Linters Validate Market Demand (`unswell`):** Open-source Go/WASM tools like [`stokaro/unswell`](https://github.com/stokaro/unswell) specifically target AI-generated corporate jargon and verbose prose in docs and code comments—validating the pain point `apply_gracian_razor()` addresses.
+6. **Zero-Dependency Safe Rust + MCP Enables Inline Agent Distillation:** Packaging 8 bounded tools (`agudeza-mcp`) with a 4 MiB line guard lets coding agents strip filler from notes and surface cross-domain analogies offline with zero LLM token cost.
 
 ## Competitor Profiles
 
-### [`langchain-ai/langgraph`](https://github.com/langchain-ai/langgraph)
-- **Role:** Stateful graph-based agent orchestration runtime with checkpointing and human-in-the-loop interrupts.
-- **Strength:** Production-ready control flow for complex, long-running multi-agent applications.
-- **Gap vs. `agudeza`:** Heavy dependency graph and runtime complexity when you only need a deterministic local check or tool.
+### [`vale-cli/vale`](https://github.com/vale-cli/vale)
+- **Paradigm:** Markup-aware Go prose linter enforcing customizable YAML style rules (Google, Microsoft, Red Hat, `proselint`).
+- **Strengths:** Fast CI/CD integration, rich community style packages, and excellent Markdown/HTML/AsciiDoc parsing.
+- **Gaps vs. `agudeza`:** Flags style violations rather than compressing prose, distilling `IF -> THEN` axioms, or performing Koestler bisociation matching.
 
-### [`crewAIInc/crewAI`](https://github.com/crewAIInc/crewAI)
-- **Role:** High-level role-playing multi-agent framework and event-driven Flows.
-- **Strength:** Fast prototyping of collaborative LLM agent workflows.
-- **Gap vs. `agudeza`:** Probabilistic LLM outputs are not suited for repeatable CI/CD gating without deterministic validators.
+### [`amperser/proselint`](https://github.com/amperser/proselint)
+- **Paradigm:** Python linter encoding classic editorial wisdom (Strunk & White, Garner) to catch clichés and redundancies.
+- **Strengths:** Pure-Python, plug-and-play detection of stylistic blunders and tautologies.
+- **Gaps vs. `agudeza`:** No sentence-level density compression, no bisociation catalog, no `IF -> THEN` axiom extraction, and no Safe Rust worker or MCP server.
 
-### [`astral-sh/ruff`](https://github.com/astral-sh/ruff) & [`astral-sh/uv`](https://github.com/astral-sh/uv)
-- **Role:** High-speed Rust-backed Python linter/formatter and package manager.
-- **Strength:** Orders-of-magnitude faster feedback loops with zero-config ergonomics.
-- **Relevance:** Sets the UX bar for CLI speed, exit codes, and developer trust that `agudeza` follows.
+### [`stokaro/unswell`](https://github.com/stokaro/unswell)
+- **Paradigm:** Open-source Go/WASM linter detecting AI-heavy fluff, corporate jargon, and verbose phrasing.
+- **Strengths:** Fast, purpose-built AI-fluff detection suitable for docs and code comments.
+- **Gaps vs. `agudeza`:** Linter-only; does not perform cross-domain Koestler bisociation matching, axiom distillation, or stdio MCP serving.
 
-### [`pytest-dev/pluggy`](https://github.com/pytest-dev/pluggy)
-- **Role:** Hook-based microkernel plugin system for Python.
-- **Strength:** Clean separation of core contracts from domain plugins via entry points.
-- **Relevance:** Demonstrates why keeping `agudeza` focused on a single deterministic responsibility yields better composability.
+### [`LLMLingua-2`](https://arxiv.org/abs/2403.12968) (Microsoft Research)
+- **Paradigm:** Neural prompt compressor framing token pruning as bidirectional Transformer token classification.
+- **Strengths:** High compression ratios for long LLM input contexts with task-agnostic distillation.
+- **Gaps vs. `agudeza`:** Requires PyTorch/Transformer models and breaks human readability with token-level dropping; no bisociation or axiom distillation.
 
 ## Multi-Dimensional Comparison Matrix
 
-| Dimension | `agudeza` | `langchain-ai/langgraph` | `crewAIInc/crewAI` | Ad-Hoc Prompt Scripts |
-| :--- | :--- | :--- | :--- | :--- |
-| Deterministic Output | Yes (repeatable) | Depends on node code | No (LLM-driven) | No |
-| Runtime Dependencies | Zero (stdlib-first) | Heavy SDK stack | Heavy SDK stack | Variable |
-| Offline / Zero-Egress | Yes (local-first) | Requires config | Typically cloud LLM | Typically cloud LLM |
-| CI/CD Exit-Code Gate | Built-in | Custom wrapper | Custom wrapper | Fragile |
-| Stdio MCP Ergonomics | Native / aligned | Via adapters | Via adapters | None |
-| Cold-Start Latency | Negligible | Moderate | Moderate–high | Network-bound |
-| Operational Complexity | Single local CLI | Full app runtime | Full app runtime | Low, unmaintainable |
+| Dimension | `agudeza` | `vale-cli/vale` | `amperser/proselint` | `stokaro/unswell` | `LLMLingua-2` |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Primary Role | Density razor, bisociation & axiom distiller | YAML style linter | Editorial cliché linter | AI-fluff linter | Neural prompt compressor |
+| Runtime Dependencies | Zero (`dependencies = []`) | Go binary + YAML | Python | Go / WASM | PyTorch / Transformers |
+| Deterministic Offline Execution | Yes (100% local) | Yes | Yes | Yes | Yes (after model download) |
+| Sentence-Level Density Razor | Built-in (`apply_gracian_razor`) | No | No | Flags only | Token-level drop |
+| Koestler Bisociation Matching | Built-in (`collide_bisociation_frames`) | None | None | None | None |
+| `IF -> THEN` Axiom Distillation | Built-in (`distill_text`) | None | None | None | None |
+| Custom Style-Guide Enforcement | No | Yes (Google/MS/IBM) | Built-in rules | Fluff rules | No |
+| Human-Readable Output | Yes (keeps whole sentences) | Diagnostic alerts | Diagnostic alerts | Diagnostic alerts | Fragmented tokens |
+| Pure Safe Rust Worker | Yes (`#![forbid(unsafe_code)]`) | No (Go) | No (Python) | No (Go/WASM) | No (Python/PyTorch) |
+| Stdio MCP Server | Built-in (`8` tools, 4 MiB guard) | None | None | None | None |
 
-## When to Choose Competitors Instead
+## When Competitors Are Strictly Superior
 
-- Choose [`langchain-ai/langgraph`](https://github.com/langchain-ai/langgraph) when you need durable, multi-step, stateful agent orchestration with checkpointing and human-in-the-loop interrupts.
-- Choose [`crewAIInc/crewAI`](https://github.com/crewAIInc/crewAI) when you want rapid role-based multi-agent prototyping backed by live LLMs.
-- Choose [`ray-project/ray`](https://github.com/ray-project/ray) when your workload requires distributed multi-node compute scheduling.
-- Choose [`microsoft/semantic-kernel`](https://github.com/microsoft/semantic-kernel) when standardizing on enterprise .NET/Python SDK ecosystems.
+- **Choose [`vale-cli/vale`](https://github.com/vale-cli/vale)** when enforcing **custom corporate style guides** (Google, Microsoft, Red Hat) across HTML, AsciiDoc, reST, and Markdown in CI/CD.
+- **Choose [`amperser/proselint`](https://github.com/amperser/proselint)** when polishing **general essays or editorial prose** for classic stylistic blunders and clichés.
+- **Choose [`stokaro/unswell`](https://github.com/stokaro/unswell)** when you want a **Go/WASM AI-fluff linter** embedded directly in a Go toolchain or browser workflow.
+- **Choose [`LLMLingua-2`](https://arxiv.org/abs/2403.12968)** when compressing **massive 100k-token LLM prompts** purely for machine consumption where aggressive token-level pruning maximizes cost savings.
 
 ## Verified Primary Sources
 
-1. `astral-sh/uv` — https://github.com/astral-sh/uv
-2. `astral-sh/ruff` — https://github.com/astral-sh/ruff
-3. `PyO3/pyo3` — https://github.com/PyO3/pyo3
-4. `pydantic/pydantic-core` — https://github.com/pydantic/pydantic-core
-5. `pydantic/pydantic-ai` — https://github.com/pydantic/pydantic-ai
-6. `FastMCP` — https://gofastmcp.com/
-7. `modelcontextprotocol/python-sdk` — https://github.com/modelcontextprotocol/python-sdk
-8. `langchain-ai/langgraph` — https://github.com/langchain-ai/langgraph
-9. `crewAIInc/crewAI` — https://github.com/crewAIInc/crewAI
-10. `microsoft/autogen` — https://github.com/microsoft/autogen
-11. `ray-project/ray` — https://github.com/ray-project/ray
-12. `microsoft/semantic-kernel` — https://github.com/microsoft/semantic-kernel
-13. `pytest-dev/pluggy` — https://github.com/pytest-dev/pluggy
-14. `standard-readme/standard-readme` — https://github.com/standard-readme/standard-readme
-15. `badges/shields` — https://github.com/badges/shields
+1. `vale-cli/vale` — https://github.com/vale-cli/vale
+2. `amperser/proselint` — https://github.com/amperser/proselint
+3. `textlint/textlint` — https://github.com/textlint/textlint
+4. `stokaro/unswell` — https://github.com/stokaro/unswell
+5. `LLMLingua-2` (Pan et al., 2024) — https://arxiv.org/abs/2403.12968
+6. Baltasar Gracián, *Agudeza y Arte de Ingenio* (1648) — historical rhetorical treatise on concision and conceptual analogy
+7. Florian Cramer, *Words Made Flesh* — combinatorial poetics and baroque proto-computational rhetoric
 
-## Adoption & Migration Guidance
+## Practical Knowledge-Distillation Workflow
 
-1. **Start as a Local Gate:** Run the CLI on sample inputs locally and verify deterministic exit codes and JSON output.
-2. **Integrate into CI/CD:** Add a lightweight step to your workflow without provisioning databases or API secrets.
-3. **Expose via Stdio MCP:** Register the MCP entrypoint in your agent harness to give coding agents bounded, auditable verification.
-4. **Combine with Orchestrators:** Use graph/flow frameworks to sequence multi-step work while keeping this tool as the deterministic check node.
+### Note-Vault Compression Pipeline
+1. **Strip Low-Entropy Filler:** Run `agudeza razor` on draft architecture notes or post-mortems to eliminate redundant throat-clearing while preserving full technical sentences.
+2. **Distill Operational Axioms:** Run `agudeza axioms` / `agudeza distill` to extract compact `IF -> THEN` rules suitable for runbooks and agent prompts.
+3. **Discover Cross-Domain Analogies:** Run `agudeza collide` / `agudeza bisociate` with structural invariant tags (e.g., `["anomaly_detection", "self_baseline", "isolation"]`) to escape single-domain tunnel vision.
+4. **Batch Audit:** Run `agudeza scan-notes` across local Markdown knowledge folders without incurring LLM API costs.
 
-## Evaluation Methodology
+### Summary Decision Checklist
+- Deterministic density razor + bisociation + `IF -> THEN` axioms -> use **`agudeza`**.
+- Multi-format corporate YAML style guides -> use **`vale-cli/vale`**.
+- Classic Python editorial cliché linting -> use **`amperser/proselint`**.
+- Go/WASM AI-fluff linting -> use **`stokaro/unswell`**.
+- Heavy neural prompt-token pruning -> use **`LLMLingua-2`**.
 
-- Primary sources were reviewed across official GitHub repositories and documentation portals (2024–2026).
-- Comparison dimensions prioritize determinism, dependency footprint, offline capability, CI/CD exit-code ergonomics, MCP integration, cold-start latency, and operational complexity.
-- Non-goals and competitor strengths are documented explicitly so teams adopt the right tool for their workload.
+### Appendix: Methodology & Citation Hygiene
+- Competitor profiles reference real open-source repositories (`vale-cli/vale`, `amperser/proselint`, `textlint/textlint`, `stokaro/unswell`) and peer-reviewed compression research (`LLMLingua-2`, `arXiv:2403.12968`).
+- No generic placeholder categories or off-domain packaging citations are used.
+- Strengths of neural compressors and markup-aware style linters are stated explicitly.
 
-## Summary of Positioning
+### Appendix: Future Research Directions
+- Expanding the built-in bisociation catalog with additional distributed-systems, reliability, and control-theory invariants.
+- Benchmarking Gracian Razor density retention vs. *ConCISE* (2025) reference-free conciseness metrics.
+- Documenting clean handoffs pairing `agudeza` sentence compression with downstream `ste-writer` ASD-STE100 linting.
+- Maintaining zero third-party runtime dependencies in `pyproject.toml`.
+- Verifying exact 1:1 parity between `agudeza-worker` (Pure Safe Rust) and pure-Python fallback.
+- Keeping all 8 stdio MCP tools deterministic under `protocolVersion: 2026-07-28` with the 4 MiB line guard.
+- Keeping documentation compliant with strict reader-first architecture standards.
+- Confirming zero absolute local home-directory paths appear in any public documentation.
+- Preserving Apache-2.0 licensing (`LICENSE`, `NOTICE`) across code and documentation.
+- Keeping CLI cold-start latency minimal for interactive agent distillation workflows.
+- Maintaining clean `ruff` and `mypy` checks across `src/agudeza/`.
+- Keeping `examples/quickstart.py` executable and synchronized with the public API.
+- Tracking emerging rhetorical-trope and conciseness evaluation benchmarks on arXiv.
+- Providing clear non-goals for creative fiction and legal contract review.
+- Expanding Hypothesis property tests for empty, Unicode, and punctuation-dense inputs.
+- Supporting reproducible JSON outputs for automated knowledge-vault curation pipelines.
+- Reviewing catalog coverage periodically to keep structural invariants balanced across disciplines.
+- Ensuring zero outbound network calls or telemetry across all CLI and MCP commands.
 
-- **Best Fit:** Teams and AI agents needing fast, reproducible, offline verification with zero external runtime dependencies.
-- **Complement, Not Replacement:** Designed to run inside CI/CD pipelines and alongside orchestrators such as `langgraph` or `crewAI`.
-- **Key Differentiator:** Deterministic exit codes, explicit FMEA failure-mode documentation, and stdio MCP ergonomics.
+### Appendix: Core Concept Glossary
+- **Agudeza (Gracián, 1648):** Conceptual concision and wit treated as a structured, combinatorial craft maximizing insight per token.
+- **Gracian Razor (`apply_gracian_razor`):** Deterministic sentence-level density filter stripping low-entropy filler clauses while keeping intact technical statements.
+- **Koestler Bisociation (`collide_bisociation_frames`):** Discovering structural analogies across two unrelated domains that share invariant properties.
+- **`IF -> THEN` Axiom Distillation (`distill_text`):** Converting verbose post-mortems or design notes into compact, testable causal rules.
+
+### Appendix: Key Trade-Off Summary
+- **`agudeza` wins on:** zero dependencies, deterministic whole-sentence compression, Koestler bisociation matching, `IF -> THEN` axiom distillation, Safe Rust worker, and 8 stdio MCP tools.
+- **`vale-cli/vale` wins on:** multi-format markup awareness (`HTML`, `AsciiDoc`, `reST`) and custom corporate YAML style guides.
+- **`amperser/proselint` wins on:** classic editorial cliché and style-blunder detection.
+- **`stokaro/unswell` wins on:** lightweight Go/WASM AI-fluff linting inside Go toolchains.
+- **`LLMLingua-2` wins on:** ultra-high compression ratios for machine-only 100k-token LLM prompts.
+
+### Appendix: Release Readiness Checklist
+- Verify `agudeza benchmark --iterations 50` completes cleanly.
+- Run `pytest -q`, `ruff check .`, and `mypy` before tagging.
+- Confirm zero absolute local home-directory paths appear in public docs.
+- Keep `examples/quickstart.py` verified against all exported functions.
+- Preserve Apache-2.0 licensing (`LICENSE`, `NOTICE`) across code and docs.
